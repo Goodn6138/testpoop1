@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kid Add Numbers</title>
+    <script>
+        async function addNumbers() {
+            const x = document.getElementById('num1').value;
+            const y = document.getElementById('num2').value;
+            const response = await fetch('/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({x: x, y: y})
+            });
+            const data = await response.json();
+            document.getElementById('result').textContent = 'Result: ' + data.result;
+        }
+    </script>
+</head>
+<body>
+    <h1>Kid Friendly Add Two Numbers</h1>
+    <label>Number 1: <input type="number" id="num1"></label><br>
+    <label>Number 2: <input type="number" id="num2"></label><br>
+    <button onclick="addNumbers()">Add</button>
+    <p id="result"></p>
+</body>
+</html>
